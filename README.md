@@ -25,7 +25,15 @@
 
 ---
 
-**Try it in one click:** open the live demo, press **Try it with a sample book**, and pick one of the example questions. One of them isn't covered by the book, so you can see NovaBot say so.
+**Try it in one click:** open the live demo, press **Try it with a sample book**, and pick one of the example questions.
+
+**An answer with its source and page:**
+
+![NovaBot answering "What does alarm code F-17 mean?" and showing the source passage from page 5](docs/images/cited-answer.png)
+
+**A question the book doesn't cover:**
+
+![NovaBot answering "I couldn't find this in the book" when asked about Wi-Fi in the cabins](docs/images/not-in-the-book.png)
 
 ## ✨ Features
 
