@@ -46,4 +46,5 @@ evaluation/results/
 
 # ── Uploaded PDFs / Temp Files ───────────────────────────
 *.pdf
+!sample_data/*.pdf
 tmp/

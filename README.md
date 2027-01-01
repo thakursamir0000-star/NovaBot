@@ -25,6 +25,8 @@
 
 ---
 
+**Try it in one click:** open the live demo, press **Try it with a sample book**, and pick one of the example questions. One of them isn't covered by the book, so you can see NovaBot say so.
+
 ## ✨ Features
 
 - **📄 Any PDF** — page-aware sliding-window chunking; chunks inherit the chapter/section heading they fall under
@@ -200,7 +202,7 @@ ruff check .
 pytest
 ```
 
-The 75 tests run without an API key: a fake LLM client, a hashing stand-in for the embedding model, and real ChromaDB in a temporary folder. The one exception to the stand-in is the evidence check at the app's chunk size, which uses the real `all-MiniLM-L6-v2` model (CI caches it). They cover chunking (chunks never cross a page), page-range scoping, tokenization, every retrieval method and both fusions, keyword search on one- and two-passage documents, reranker input, index reuse, per-session isolation and expiry, which part of a long passage reaches the prompt (including that evidence check), citation and abstention checks, model failover (including failures mid-stream), provider choice and OpenRouter request settings, the evaluation metrics, and a Streamlit smoke test that clicks **Re-index**.
+The 78 tests run without an API key: a fake LLM client, a hashing stand-in for the embedding model, and real ChromaDB in a temporary folder. The one exception to the stand-in is the evidence check at the app's chunk size, which uses the real `all-MiniLM-L6-v2` model (CI caches it). They cover chunking (chunks never cross a page), page-range scoping, tokenization, every retrieval method and both fusions, keyword search on one- and two-passage documents, reranker input, index reuse, per-session isolation and expiry, which part of a long passage reaches the prompt (including that evidence check), citation and abstention checks, model failover (including failures mid-stream), provider choice and OpenRouter request settings, the evaluation metrics, and Streamlit app tests that click **Re-index** and try the sample book.
 
 ## 🧠 Design notes
 

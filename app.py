@@ -4,6 +4,7 @@ import os
 import tempfile
 import time
 import uuid
+from pathlib import Path
 
 import streamlit as st
 from dotenv import load_dotenv
@@ -22,6 +23,15 @@ METHOD_LABELS = {
     "bm25": "Keywords only (BM25)",
     "semantic": "Semantic only",
 }
+
+# The evaluation handbook as a PDF: an invented research station, so the model can't
+# answer from memory. The last question isn't covered, to show that NovaBot says so.
+SAMPLE_BOOK = Path(__file__).parent / "sample_data" / "orion_valley_handbook.pdf"
+SAMPLE_QUESTIONS = [
+    "How often do the sediment filter cartridges need swapping?",
+    "What does alarm code F-17 mean?",
+    "Is there Wi-Fi in the cabins?",
+]
 
 st.set_page_config(
     page_title="NovaBot — AI Book Assistant",
@@ -203,6 +213,14 @@ st.markdown("""
 uploaded_file = st.file_uploader("📄 Upload your PDF to get started", type="pdf",
     help="Upload any PDF book. NovaBot will index it and let you ask questions.")
 
+if uploaded_file:
+    st.session_state.use_sample = False  # an upload replaces the sample book
+elif not st.session_state.get("use_sample"):
+    if st.button("✨ Try it with a sample book", key="load_sample", type="primary",
+                 help="Loads a 12-page handbook for a made-up research station. No file needed."):
+        st.session_state.use_sample = True
+        st.rerun()
+use_sample = bool(st.session_state.get("use_sample"))
 
 if "session_id" not in st.session_state:
     st.session_state.session_id = uuid.uuid4().hex
@@ -274,13 +292,14 @@ def load_book(pdf_bytes, chunk_size, chunk_overlap, force=False):
 # ── Main ─────────────────────────────────────────────────────────────────────
 _cleanup_once()
 
-if uploaded_file:
+if uploaded_file or use_sample:
     client = llm.get_client()
     if client is None:
         st.error("⚠️ No LLM API key set. Add GROQ_API_KEY or OPENROUTER_API_KEY to a .env file or to Settings → Secrets.")
         st.stop()
 
-    book = load_book(uploaded_file.getvalue(), chunk_size, chunk_overlap,
+    pdf_bytes = SAMPLE_BOOK.read_bytes() if use_sample else uploaded_file.getvalue()
+    book = load_book(pdf_bytes, chunk_size, chunk_overlap,
                      force=st.session_state.pop("force_reindex", False))
     index = book["index"]
     if not index.chunks:
@@ -330,9 +349,19 @@ if uploaded_file:
             if msg.get("sources"):  # earlier answers keep their source panels
                 render_sources(msg["sources"])
 
-    query = st.chat_input("Ask a question about the book...")
+    example_slot = st.empty()
+    clicked = None
+    if use_sample and not st.session_state.messages:
+        with example_slot.container():
+            st.caption("Try one of these questions, or type your own. The last one isn't in the book.")
+            for i, question in enumerate(SAMPLE_QUESTIONS):
+                if st.button(question, key=f"sample_question_{i}"):
+                    clicked = question
+
+    query = st.chat_input("Ask a question about the book...") or clicked
 
     if query:
+        example_slot.empty()
         st.session_state.messages.append({"role": "user", "content": query})
         with st.chat_message("user"):
             st.markdown(query)
@@ -384,7 +413,7 @@ else:
         <div class="empty-state-icon">📚</div>
         <div class="empty-state-title">No book loaded yet</div>
         <div class="empty-state-desc">
-            Upload a PDF above to begin. NovaBot splits the book into passages, indexes
+            Upload a PDF above, or try the sample book, to begin. NovaBot splits the book into passages, indexes
             them for keyword and semantic search, and answers your questions with
             citations to the pages they came from.
         </div>
