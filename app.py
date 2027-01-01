@@ -25,12 +25,12 @@ METHOD_LABELS = {
 }
 
 # The evaluation handbook as a PDF: an invented research station, so the model can't
-# answer from memory. The last question isn't covered, to show that NovaBot says so.
+# answer from memory. All three questions are answered in the handbook.
 SAMPLE_BOOK = Path(__file__).parent / "sample_data" / "orion_valley_handbook.pdf"
 SAMPLE_QUESTIONS = [
     "How often do the sediment filter cartridges need swapping?",
     "What does alarm code F-17 mean?",
-    "Is there Wi-Fi in the cabins?",
+    "Which days does the shuttle bus run?",
 ]
 
 st.set_page_config(
@@ -353,7 +353,7 @@ if uploaded_file or use_sample:
     clicked = None
     if use_sample and not st.session_state.messages:
         with example_slot.container():
-            st.caption("Try one of these questions, or type your own. The last one isn't in the book.")
+            st.caption("Try one of these questions, or type your own:")
             for i, question in enumerate(SAMPLE_QUESTIONS):
                 if st.button(question, key=f"sample_question_{i}"):
                     clicked = question

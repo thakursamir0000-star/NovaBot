@@ -25,7 +25,7 @@
 
 ---
 
-**Try it in one click:** open the live demo, press **Try it with a sample book**, and pick one of the example questions. One of them isn't covered by the book, so you can see NovaBot say so.
+**Try it in one click:** open the live demo, press **Try it with a sample book**, and pick one of the example questions.
 
 **An answer with its source and page:**
 
