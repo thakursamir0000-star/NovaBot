@@ -31,9 +31,9 @@
 
 ![NovaBot answering "What does alarm code F-17 mean?" and showing the source passage from page 5](docs/images/cited-answer.png)
 
-**A question the book doesn't cover:**
+**Picking the right page out of several sources:**
 
-![NovaBot answering "I couldn't find this in the book" when asked about Wi-Fi in the cabins](docs/images/not-in-the-book.png)
+![NovaBot answering "Which days does the shuttle bus run?" with Tuesdays and Fridays, citing Source 3 on page 2](docs/images/shuttle-answer.png)
 
 ## ✨ Features
 
